@@ -145,6 +145,7 @@ async function listModels() {
   } catch {
     return { models: orchestrator.FALLBACK_MODELS, source: 'fallback' };
   }
+
 }
 
 function publicConfig() {
