@@ -1,0 +1,35 @@
+{
+  "episode": {
+    "number": 0,
+    "title": "",
+    "slug": "episode-00",
+    "language": "ar"
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "composition_id": "Inflation",
+    "duration_in_frames": 750
+  },
+  "audio": {
+    "voice": "ar-EG-ShakirNeural",
+    "target_lufs": -14,
+    "master": "Audio/voiceover/master.wav",
+    "words_timing": "Scripts/out/words.json"
+  },
+  "render": {
+    "chunk_frames": 250,
+    "concurrency": 1,
+    "chrome": "/usr/bin/google-chrome"
+  },
+  "publish": {
+    "thumbnail": "Visuals/out/thumbnail.png",
+    "sources": "Scripts/out/research-sources.md"
+  },
+  "_notes": [
+    "الملف ده بيانات إعداد فقط. مفيش أي مفاتيح أو توكنات هنا.",
+    "duration_in_frames = طول الصوت بالثواني × fps",
+    "concurrency = 1 لأن الجهاز نواة واحدة"
+  ]
+}

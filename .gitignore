@@ -1,0 +1,21 @@
+# أسرار ومفاتيح — ممنوع تتسجل في المستودع
+.env
+.env.*
+*.key
+*.pem
+token.txt
+tokens/
+cookies.txt
+
+# مخرجات وملفات كبيرة
+out/
+output/
+*.mp4
+*.wav
+*.mp3
+*.onnx
+*.pth
+node_modules/
+__pycache__/
+.venv/
+venv/
