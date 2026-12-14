@@ -1,0 +1,15 @@
+{
+  "name": "multi-model-company",
+  "version": "1.0.0",
+  "private": true,
+  "description": "مجلس — several AI models run at once on one task, a manager model writes the final answer. Provider-agnostic, OpenAI-compatible.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مجلس — أربع نماذج، إجابة واحدة</title>
+<meta name="description" content="مجلس من أربع نماذج ذكاء اصطناعي بيشتغلوا في نفس اللحظة على مهمة واحدة، ومدير بيجمع شغلهم في إجابة نهائية.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1017'/%3E%3Ccircle cx='11' cy='12' r='3' fill='%23f0b429'/%3E%3Ccircle cx='21' cy='12' r='3' fill='%232fc4a4'/%3E%3Ccircle cx='11' cy='21' r='3' fill='%239a8cff'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23f2717e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30">
+          <rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".28"/>
+          <circle cx="11" cy="12" r="2.6" fill="#f0b429"/>
+          <circle cx="21" cy="12" r="2.6" fill="#2fc4a4"/>
+          <circle cx="11" cy="21" r="2.6" fill="#9a8cff"/>
+          <circle cx="21" cy="21" r="2.6" fill="#f2717e"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>مجلس</strong>
+        <em>أربع نماذج، إجابة واحدة</em>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="أقسام الصفحة">
+      <a href="#console">المجلس</a>
+      <a href="#handoff">التسليم</a>
+      <a href="#how">كيف بيشتغل</a>
+      <a href="#gallery">الجلسات</a>
+    </nav>
+    <div class="nav-side">
+      <span class="chip" id="mode-chip"><span class="dot"></span><span id="mode-text">…</span></span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <p class="kicker"><span class="pulse"></span>شركة نماذج — نسخة محلية</p>
+    <h1>أربع نماذج بتشتغل في نفس اللحظة،<br><span class="grad">ومدير بيجمع شغلهم.</span></h1>
+    <p class="lede">
+      تكتب المهمة مرة واحدة. الباحث والمحلل والكاتب والناقد بيبدأوا مع بعض،
+      كل واحد بيشوف اللي بيحصل على الشاشة وهو بيتكتب، وبعدها المدير بيقرا الأربعة ويكتب الإجابة النهائية.
+      التسليم مش مخفي — مكتوب تحت كل لوحة.
+    </p>
+    <ul class="facts">
+      <li><span class="n">٤</span> نماذج بالتوازي</li>
+      <li><span class="n">١</span> مدير بيحكم</li>
+      <li><span class="n">٠</span> مفاتيح في المتصفح</li>
+      <li><span class="n">أي</span> مزوّد متوافق مع OpenAI</li>
+    </ul>
+  </section>
+
+  <section id="console" class="wrap console">
+    <div class="task-card">
+      <div class="task-head">
+        <label for="task">المهمة</label>
+        <span class="hint">اكتب اللي محتاجه. المجلس هيقسّمه على أربعة أدوار لوحده.</span>
+      </div>
+      <textarea id="task" rows="2" spellcheck="false"
+        placeholder="اكتب المهمة اللي في دماغك… المجلس هيقسّمها على أربعة أدوار لوحده"></textarea>
+      <div class="task-foot">
+        <div class="examples" id="examples" aria-label="أمثلة"></div>
+        <button id="run" class="btn btn-primary" type="button">
+          <span class="btn-label">شغّل المجلس</span>
+          <span class="btn-keys">⌘⏎</span>
+        </button>
+      </div>
+      <p class="fineprint" id="fineprint"></p>
+    </div>
+
+    <div class="council" id="council"></div>
+    <div class="manager-slot" id="manager-slot"></div>
+  </section>
+
+  <section id="handoff" class="wrap band">
+    <div class="section-head">
+      <h2>شريط التسليم</h2>
+      <p>كل سطر هنا حصل فعليًا في الجلسة: مين سلّم إيه، لمين، وفي كام ثانية.</p>
+    </div>
+    <ol class="timeline" id="timeline">
+      <li class="empty">لسه مفيش تسليم — شغّل المجلس.</li>
+    </ol>
+  </section>
+
+  <section id="how" class="wrap band">
+    <div class="section-head">
+      <h2>كيف بيشتغل</h2>
+      <p>ثلاث خطوات، ومفيش خطوة مخفية.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="step-n">٠١</span>
+        <h3>مهمة واحدة</h3>
+        <p>بتكتب المهمة مرة واحدة. مفيش نماذج بتتنده ورا بعض على نفس السؤال — كلهم بيبدأوا مع بعض.</p>
+      </article>
+      <article class="step">
+        <span class="step-n">٠٢</span>
+        <h3>أربعة أدوار في نفس اللحظة</h3>
+        <p>كل لوحة ليها دور وموديل تختاره بنفسك. الرد بيتكتب قدامك حرف بحرف، واللي بيوصل لتحت بيتبعت للمدير.</p>
+      </article>
+      <article class="step">
+        <span class="step-n">٠٣</span>
+        <h3>المدير بيحكم</h3>
+        <p>المدير بيقرا الأربعة، بياخد الأحسن، بيرقع اللي الناقد شاور عليه، وبيطلع إجابة واحدة.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="gallery" class="wrap band">
+    <div class="section-head">
+      <h2>جلسات محفوظة</h2>
+      <p>الصفحة بتفضل حيّة حتى لو محدش بيكتب — كل جلسة بتتسجل بمدخلاتها ومخرجاتها.</p>
+    </div>
+    <div class="gallery" id="runs-list">
+      <p class="empty">بتحميل الجلسات…</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <strong>مجلس</strong>
+      <p>نسخة محلية شغالة على جهازك. مش منشورة على الإنترنت.</p>
+    </div>
+    <div class="foot-col">
+      <h4>المنتج</h4>
+      <a href="#console">المجلس</a>
+      <a href="#handoff">شريط التسليم</a>
+      <a href="#gallery">الجلسات</a>
+    </div>
+    <div class="foot-col">
+      <h4>التقنية</h4>
+      <span>أي مزوّد متوافق مع OpenAI</span>
+      <span>ستريمنج SSE</span>
+      <span>بدون أي مكتبة خارجية</span>
+    </div>
+    <div class="foot-col">
+      <h4>الأمان</h4>
+      <span>المفتاح في السيرفر بس</span>
+      <span>مفيش مفاتيح في الصفحة</span>
+      <span>مفيش بيانات بتطلع بره</span>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>© 2026 مجلس</span>
+    <span id="foot-mode"></span>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
