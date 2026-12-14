@@ -303,6 +303,7 @@ function resetForRun() {
   m.status.textContent = 'مستني';
   m.received.innerHTML = '<span>مستني مخرجات الفريق.</span>';
   state.startedAt = Date.now();
+
   state.ticker = setInterval(tick, 120);
 }
 
